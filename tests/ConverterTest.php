@@ -76,8 +76,8 @@ class ConverterTest extends TestCase
         // 创建测试模板
         file_put_contents($sourceDir . '/test1.twig', 'Hello {{ name }}!');
         file_put_contents($sourceDir . '/subdir/test2.twig', 'Goodbye {{ name }}!');
-        file_put_contents($sourceDir . '/header.part.twig', 'Header {{ name }}');
-        file_put_contents($sourceDir . '/footer.part.twig', 'Footer {{ name }}');
+        file_put_contents($sourceDir . '/header_partial.twig', 'Header {{ name }}');
+        file_put_contents($sourceDir . '/footer_partial.twig', 'Footer {{ name }}');
         file_put_contents($sourceDir . '/not-a-template.txt', 'This is not a template');
 
         // 执行转换
@@ -95,8 +95,8 @@ class ConverterTest extends TestCase
         $this->assertEquals('Goodbye World!', file_get_contents($outputDir . '/subdir/test2.html'));
 
         // 验证跳过的文件列表包含正确的文件
-        $this->assertContains('header.part.twig', $result['skipped']);
-        $this->assertContains('footer.part.twig', $result['skipped']);
+        $this->assertContains('header_partial.twig', $result['skipped']);
+        $this->assertContains('footer_partial.twig', $result['skipped']);
     }
 
     public function testConvertWithInvalidTemplate(): void
@@ -115,7 +115,7 @@ class ConverterTest extends TestCase
     {
         // 创建部分模板文件
         $templateContent = 'Header {{ name }}';
-        $templateFile = $this->tempDir . '/header.part.twig';
+        $templateFile = $this->tempDir . '/header_partial.twig';
         file_put_contents($templateFile, $templateContent);
 
         // 设置输出文件

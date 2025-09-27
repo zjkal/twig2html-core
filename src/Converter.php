@@ -77,7 +77,7 @@ class Converter
 
     private function isPartialTemplate(string $filename): bool
     {
-        $suffix = '.part.twig';
+        $suffix = '_partial.twig';
         return substr($filename, -strlen($suffix)) === $suffix;
     }
 
